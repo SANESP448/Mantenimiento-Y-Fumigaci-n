@@ -66,15 +66,15 @@
             }
         }
 
-        /* Canvas 2D ambiental detrás del contenido */
+        /* Canvas 2D ambiental visible sobre las secciones sin bloquear clics */
         #sanesp-canvas-2d {
             position: fixed;
             inset: 0;
-            width: 100%;
-            height: 100%;
+            width: 100vw;
+            height: 100vh;
             pointer-events: none;
-            z-index: 1;
-            opacity: 0.5;
+            z-index: 50;
+            opacity: 0.45;
         }
 
         /* Capa de insectos interactivos 2D */
@@ -595,8 +595,6 @@
     </div>
 </footer>
 
-
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
@@ -699,7 +697,7 @@
             }, { passive: true });
         }
 
-        // 5. Canvas 2D ambiental con reajuste al rotar/redimensionar
+        // 5. Canvas 2D ambiental visible en celular y laptop
         const canvas = document.getElementById("sanesp-canvas-2d");
         const ctx = canvas ? canvas.getContext("2d") : null;
         let particles = [];
@@ -719,16 +717,16 @@
             });
         }
 
-        if (canvas && ctx && !prefersReducedMotion) {
+        if (canvas && ctx) {
             resizeCanvas();
             window.addEventListener("resize", resizeCanvas, { passive: true });
 
-            const count = isSmallScreen() ? 20 : 34;
+            const count = isSmallScreen() ? 22 : 34;
             for (let i = 0; i < count; i++) {
                 particles.push({
                     x: Math.random() * window.innerWidth,
                     y: Math.random() * window.innerHeight,
-                    r: isSmallScreen() ? (4 + Math.random() * 3.5) : (3.5 + Math.random() * 4),
+                    r: isSmallScreen() ? (4.5 + Math.random() * 4) : (3.5 + Math.random() * 4),
                     vx: (Math.random() - 0.5) * 0.75,
                     vy: (Math.random() - 0.5) * 0.75
                 });
@@ -750,7 +748,7 @@
 
                         ctx.beginPath();
                         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fillStyle = "rgba(220, 53, 69, 0.45)";
+                        ctx.fillStyle = "rgba(220, 53, 69, 0.5)";
                         ctx.fill();
                     });
                 }
